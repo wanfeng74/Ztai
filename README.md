@@ -1,147 +1,85 @@
 # LoliAPP
 
-词典笔（有道 YDPX7-6 / RK 平台）上的多功能小程序：计算器、Bilibili 客户端、键盘、
-QQ 机器人、音乐、阅读器等。基于 aiot/falcon（weex 风格 Vue 2）开发，原生能力通过
-QuickJS 桥接库 `libjsapi_bridge.so` 提供。
-
-> ⚠️ **这个 `main` 不是官方原版 LoliAPP，而是「已接入笔上 QQ」的维护主线。**
-> 2026-09-25 由「笔上 QQ」工程的工作副本强推上来（保留完整上游历史）；
-> 需要未接入的官方版，请用上游仓库的其他分支。
-> 版本号从 **1.15.0** 起在本分支独立递增，不再与上游 v1.14.85 对齐。
-
-## 接手先读：三个最容易踩的坑
-
-1. **构建必须用 Node 18**（aiot-vue-cli 不兼容 Node 20+，会在 `process.binding('http_parser')` 崩），
-   而且 npm script 的 shell 必须是 Git Bash（`mkdir -p` 在 cmd 下会被当成目录名）。
-2. **不要点宿主弹出的「发现新版本 → 立即重启」**：appid `8001687764241342` 就是 LoliAPP 本体，
-   官方包覆盖上去会把接入的笔上 QQ 整体抹掉。设备的更新走下面我们自己的分发站。
-3. **版本号只有一个事实源**：`ui/src/res/version.js` 的 `nowVersion`。`ui/package.json` 的
-   `version` 必须与它一致（AMR 文件名与包内 manifest 都取这个值），否则会出现
-   「包名是新版本、桌面卡片还显示旧版本」的假象。
-
-## 目录结构
+璇嶅吀绗旓紙鏈夐亾 YDPX7-6 / RK 骞冲彴锛変笂鐨勫鍔熻兘灏忕▼搴忥細璁＄畻鍣ㄣ€丅ilibili 瀹㈡埛绔€侀敭鐩樸€?QQ 鏈哄櫒浜恒€侀煶涔愩€侀槄璇诲櫒绛夈€傚熀浜?aiot/falcon锛坵eex 椋庢牸 Vue 2锛夊紑鍙戯紝鍘熺敓鑳藉姏閫氳繃
+QuickJS 妗ユ帴搴?`libjsapi_bridge.so` 鎻愪緵銆?
+> 鈿狅笍 **杩欎釜 `main` 涓嶆槸瀹樻柟鍘熺増 LoliAPP锛岃€屾槸銆屽凡鎺ュ叆绗斾笂 QQ銆嶇殑缁存姢涓荤嚎銆?*
+> 2026-09-25 鐢便€岀瑪涓?QQ銆嶅伐绋嬬殑宸ヤ綔鍓湰寮烘帹涓婃潵锛堜繚鐣欏畬鏁翠笂娓稿巻鍙诧級锛?> 闇€瑕佹湭鎺ュ叆鐨勫畼鏂圭増锛岃鐢ㄤ笂娓镐粨搴撶殑鍏朵粬鍒嗘敮銆?> 鐗堟湰鍙蜂粠 **1.15.0** 璧峰湪鏈垎鏀嫭绔嬮€掑锛屼笉鍐嶄笌涓婃父 v1.14.85 瀵归綈銆?
+## 鎺ユ墜鍏堣锛氫笁涓渶瀹规槗韪╃殑鍧?
+1. **鏋勫缓蹇呴』鐢?Node 18**锛坅iot-vue-cli 涓嶅吋瀹?Node 20+锛屼細鍦?`process.binding('http_parser')` 宕╋級锛?   鑰屼笖 npm script 鐨?shell 蹇呴』鏄?Git Bash锛坄mkdir -p` 鍦?cmd 涓嬩細琚綋鎴愮洰褰曞悕锛夈€?2. **涓嶈鐐瑰涓诲脊鍑虹殑銆屽彂鐜版柊鐗堟湰 鈫?绔嬪嵆閲嶅惎銆?*锛歛ppid `8001687764241342` 灏辨槸 LoliAPP 鏈綋锛?   瀹樻柟鍖呰鐩栦笂鍘讳細鎶婃帴鍏ョ殑绗斾笂 QQ 鏁翠綋鎶规帀銆傝澶囩殑鏇存柊璧颁笅闈㈡垜浠嚜宸辩殑鍒嗗彂绔欍€?3. **鐗堟湰鍙峰彧鏈変竴涓簨瀹炴簮**锛歚ui/src/res/version.js` 鐨?`nowVersion`銆俙ui/package.json` 鐨?   `version` 蹇呴』涓庡畠涓€鑷达紙AMR 鏂囦欢鍚嶄笌鍖呭唴 manifest 閮藉彇杩欎釜鍊硷級锛屽惁鍒欎細鍑虹幇
+   銆屽寘鍚嶆槸鏂扮増鏈€佹闈㈠崱鐗囪繕鏄剧ず鏃х増鏈€嶇殑鍋囪薄銆?
+## 鐩綍缁撴瀯
 
 ```
-ui/      小程序前端（aiot-vue-cli 构建，页面在 src/pages/）
-  src/pages/apps/qqbot.vue          笔上 QQ 聊天主页面 + 连接层（本分支接入）
-  src/pages/apps/qqbot/*.vue        笔上 QQ 流程页：entry（入口状态机）/ mode（选接入方式）/
-                                    signup（设置本站账号密码）/ shop（购买续费）/
-                                    deploy（部署官方实例并扫码登 QQ）/
-                                    custom（自有接入配置）/ panel（账号面板）
-  src/pages/apps/onion/base.js      onion 应用；内含一份历史更新地址拷贝，改地址时要同步
-  src/pages/index/desktop.vue       桌面（带「检查更新 → 下载 → 安装」链路）
-  src/pages/tools/update.vue        「软件更新」页（走遗留 version.json 口径）
-  src/pages/tools/keyboard.vue      键盘页（Rime 词库按需下载）
-  src/res/base.js                   全局基址：账号 / 应用商店 / **更新分发地址在这里**
-  src/res/qq-*.js                   笔上 QQ 对接层：账号、设备身份、消息归档、未读、游标、
-                                    媒体、消息拼装、转发、QQ 空间、诊断、旧数据合并
-  src/res/version.js                版本号事实源（nowVersion）
-jsapi/   原生桥接库（QuickJS C++ 扩展：视频/Shell/输入法/Chaty 等）
-  src/       X7/RK (aarch64) 源码
-  src_s6/    S6/CVI (armv7) 源码（同名文件覆盖 src/）
-  produce/   预编译产物 libjsapi_bridge_{x7,s6,cvi}.so
-  deps/      各平台依赖（curl/sqlite3/rime 静态库）
-rime/    输入法词库资源包（安装包只带小清单，30MB+ 词库运行时下载，见 `tools/keyboard.vue`）
-tools/   构建辅助脚本（含 aiot-vue-cli 工具链补丁）
-docs/    文档：笔上 QQ 现状与计划 + Falcon/WalOS HaaS UI 文档包
-```
+ui/      灏忕▼搴忓墠绔紙aiot-vue-cli 鏋勫缓锛岄〉闈㈠湪 src/pages/锛?  src/pages/apps/qqbot.vue          绗斾笂 QQ 鑱婂ぉ涓婚〉闈?+ 杩炴帴灞傦紙鏈垎鏀帴鍏ワ級
+  src/pages/apps/qqbot/*.vue        绗斾笂 QQ 娴佺▼椤碉細entry锛堝叆鍙ｇ姸鎬佹満锛? mode锛堥€夋帴鍏ユ柟寮忥級/
+                                    signup锛堣缃湰绔欒处鍙峰瘑鐮侊級/ shop锛堣喘涔扮画璐癸級/
+                                    deploy锛堥儴缃插畼鏂瑰疄渚嬪苟鎵爜鐧?QQ锛?
+                                    custom锛堣嚜鏈夋帴鍏ラ厤缃級/ panel锛堣处鍙烽潰鏉匡級
+  src/pages/apps/onion/base.js      onion 搴旂敤锛涘唴鍚竴浠藉巻鍙叉洿鏂板湴鍧€鎷疯礉锛屾敼鍦板潃鏃惰鍚屾
+  src/pages/index/desktop.vue       妗岄潰锛堝甫銆屾鏌ユ洿鏂?鈫?涓嬭浇 鈫?瀹夎銆嶉摼璺級
+  src/pages/tools/update.vue        銆岃蒋浠舵洿鏂般€嶉〉锛堣蛋閬楃暀 version.json 鍙ｅ緞锛?  src/pages/tools/keyboard.vue      閿洏椤碉紙Rime 璇嶅簱鎸夐渶涓嬭浇锛?  src/res/base.js                   鍏ㄥ眬鍩哄潃锛氳处鍙?/ 搴旂敤鍟嗗簵 / **鏇存柊鍒嗗彂鍦板潃鍦ㄨ繖閲?*
+  src/res/qq-*.js                   绗斾笂 QQ 瀵规帴灞傦細璐﹀彿銆佽澶囪韩浠姐€佹秷鎭綊妗ｃ€佹湭璇汇€佹父鏍囥€?                                    濯掍綋銆佹秷鎭嫾瑁呫€佽浆鍙戙€丵Q 绌洪棿銆佽瘖鏂€佹棫鏁版嵁鍚堝苟
+  src/res/version.js                鐗堟湰鍙蜂簨瀹炴簮锛坣owVersion锛?jsapi/   鍘熺敓妗ユ帴搴擄紙QuickJS C++ 鎵╁睍锛氳棰?Shell/杈撳叆娉?Chaty 绛夛級
+  src/       X7/RK (aarch64) 婧愮爜
+  src_s6/    S6/CVI (armv7) 婧愮爜锛堝悓鍚嶆枃浠惰鐩?src/锛?  produce/   棰勭紪璇戜骇鐗?libjsapi_bridge_{x7,s6,cvi}.so
+  deps/      鍚勫钩鍙颁緷璧栵紙curl/sqlite3/rime 闈欐€佸簱锛?rime/    杈撳叆娉曡瘝搴撹祫婧愬寘锛堝畨瑁呭寘鍙甫灏忔竻鍗曪紝30MB+ 璇嶅簱杩愯鏃朵笅杞斤紝瑙?`tools/keyboard.vue`锛?tools/   鏋勫缓杈呭姪鑴氭湰锛堝惈 aiot-vue-cli 宸ュ叿閾捐ˉ涓侊級
+docs/    鏂囨。锛氱瑪涓?QQ 鐜扮姸涓庤鍒?+ Falcon/WalOS HaaS UI 鏂囨。鍖?```
 
-## 笔上 QQ 集成（本分支特有）
+## 绗斾笂 QQ 闆嗘垚锛堟湰鍒嗘敮鐗规湁锛?
+鏈垎鏀湪璁＄畻鍣ㄥ涓婚噷鎺ュ叆浜嗐€岀瑪涓?QQ銆嶁€斺€斾竴涓蛋**鑷湁鎺у埗闈?+ NapCat Worker** 鐨?QQ 瀹㈡埛绔細
+妗岄潰鐐广€岀瑪涓?QQ銆嶁啋 鍏ュ彛鐘舵€佹満锛堣澶囩櫥璁?鈫?閫夋帴鍏ユ柟寮?鈫?閮ㄧ讲 / 閰嶇疆 鈫?鑱婂ぉ锛夈€?鎺у埗闈㈡湇鍔＄涓?Worker **涓嶅湪杩欎釜浠撳簱**锛屽湪銆岀瑪涓?QQ銆嶅伐绋嬩粨搴撻噷銆?
+- 鐜扮姸銆佸凡瀹炵幇 / 鏆傛湭瀹炵幇娓呭崟涓庡悗缁矾绾匡細[`docs/绗斾笂QQ-鐜扮姸涓庤鍒?md`](docs/绗斾笂QQ-鐜扮姸涓庤鍒?md)
+- Falcon / WalOS HaaS UI 鏂囨。涓庨」鐩疄鐜扮储寮曪細[`docs/falcon/README.md`](docs/falcon/README.md)
+- 璁惧韬唤鍙ｅ緞锛歞eviceId 鐢?*涓插彿**娲剧敓锛堣 `ui/src/res/qq-device-id.js`锛夛紝涓€鍙拌澶囧涓€涓?QQ
 
-本分支在计算器宿主里接入了「笔上 QQ」——一个走**自有控制面 + NapCat Worker** 的 QQ 客户端：
-桌面点「笔上 QQ」→ 入口状态机（设备登记 → 选接入方式 → 部署 / 配置 → 聊天）。
-控制面服务端与 Worker **不在这个仓库**，在「笔上 QQ」工程仓库里。
-
-- 现状、已实现 / 暂未实现清单与后续路线：[`docs/笔上QQ-现状与计划.md`](docs/笔上QQ-现状与计划.md)
-- Falcon / WalOS HaaS UI 文档与项目实现索引：[`docs/falcon/README.md`](docs/falcon/README.md)
-- 设备身份口径：deviceId 由**串号**派生（见 `ui/src/res/qq-device-id.js`），一台设备对一个 QQ
-
-> ⚠️ 本仓库的 `docs/falcon/**` 是**镜像副本**，唯一事实源在「笔上 QQ」工程工作区的 `docs/falcon/`；
-> 不要只改这里，改完事实源要用 `scripts/check-falcon-docs-sync.mjs --sync` 同步。
-
-## 构建 UI 包（.amr）
-
-必须先打工具链补丁再构建（把 aiot-vue-cli 的编译器切换到 @vue/compiler-sfc，
-并把对应平台的原生库同步进打包目录）：
-
+> 鈿狅笍 鏈粨搴撶殑 `docs/falcon/**` 鏄?*闀滃儚鍓湰**锛屽敮涓€浜嬪疄婧愬湪銆岀瑪涓?QQ銆嶅伐绋嬪伐浣滃尯鐨?`docs/falcon/`锛?> 涓嶈鍙敼杩欓噷锛屾敼瀹屼簨瀹炴簮瑕佺敤 `scripts/check-falcon-docs-sync.mjs --sync` 鍚屾銆?
+## 鏋勫缓 UI 鍖咃紙.amr锛?
+蹇呴』鍏堟墦宸ュ叿閾捐ˉ涓佸啀鏋勫缓锛堟妸 aiot-vue-cli 鐨勭紪璇戝櫒鍒囨崲鍒?@vue/compiler-sfc锛?骞舵妸瀵瑰簲骞冲彴鐨勫師鐢熷簱鍚屾杩涙墦鍖呯洰褰曪級锛?
 ```sh
 cd ui
-npm ci                                   # Node 18（aiot-vue-cli 不兼容 Node 20+）
-node ../tools/patch_aiot_toolchain.js    # 必须！不打补丁会产出无法渲染的包
+npm ci                                   # Node 18锛坅iot-vue-cli 涓嶅吋瀹?Node 20+锛?node ../tools/patch_aiot_toolchain.js    # 蹇呴』锛佷笉鎵撹ˉ涓佷細浜у嚭鏃犳硶娓叉煋鐨勫寘
 node node_modules/aiot-vue-cli/src/cli.js build -c -q -p -s
-# 产物：ui/<appid>.<version>.amr，例如 8001687764241342.1_15_0.amr
+# 浜х墿锛歶i/<appid>.<version>.amr锛屼緥濡?8001687764241342.1_15_0.amr
 ```
 
-- 切换机型：交叉编译原生库时同步环境变量 `LOLIAPP_NATIVE_TARGET`（默认 `x7`，另一个是 `s6`）。
-- 「笔上 QQ」工程里还有一层封装脚本，会自动找 Node 18、打补丁、构建并校验产物：
-  `integrations/loliapp/build-loliapp-amr.ps1 -Target <本仓库路径>`；
-  校验脚本是 `scripts/verify-loliapp-amr.mjs`（检查流程页是否注册齐、控制面域名、原生库一致性）。
-- 构建产物里 `*.js.bin` 是**编译后的字符串表**，中文与函数名可能被改写，直接 grep 中文会误判。
-
-## 分发与更新（kashic-hub）
-
-设备上的「检查更新 / 下载新版本 / 应用商店列表」都打同一个分发站。**2026-09-25 起为
-kashic-hub**：`https://sq.kashic.cn`，本项目 slug = `loliapp`。
-
-| 用途 | 地址 |
+- 鍒囨崲鏈哄瀷锛氫氦鍙夌紪璇戝師鐢熷簱鏃跺悓姝ョ幆澧冨彉閲?`LOLIAPP_NATIVE_TARGET`锛堥粯璁?`x7`锛屽彟涓€涓槸 `s6`锛夈€?- 銆岀瑪涓?QQ銆嶅伐绋嬮噷杩樻湁涓€灞傚皝瑁呰剼鏈紝浼氳嚜鍔ㄦ壘 Node 18銆佹墦琛ヤ竵銆佹瀯寤哄苟鏍￠獙浜х墿锛?  `integrations/loliapp/build-loliapp-amr.ps1 -Target <鏈粨搴撹矾寰?`锛?  鏍￠獙鑴氭湰鏄?`scripts/verify-loliapp-amr.mjs`锛堟鏌ユ祦绋嬮〉鏄惁娉ㄥ唽榻愩€佹帶鍒堕潰鍩熷悕銆佸師鐢熷簱涓€鑷存€э級銆?- 鏋勫缓浜х墿閲?`*.js.bin` 鏄?*缂栬瘧鍚庣殑瀛楃涓茶〃**锛屼腑鏂囦笌鍑芥暟鍚嶅彲鑳借鏀瑰啓锛岀洿鎺?grep 涓枃浼氳鍒ゃ€?
+## 鍒嗗彂涓庢洿鏂帮紙kashic-hub锛?
+璁惧涓婄殑銆屾鏌ユ洿鏂?/ 涓嬭浇鏂扮増鏈?/ 搴旂敤鍟嗗簵鍒楄〃銆嶉兘鎵撳悓涓€涓垎鍙戠珯銆?*2026-09-25 璧蜂负
+kashic-hub**锛歚https://sq.kashic.cn`锛屾湰椤圭洰 slug = `loliapp`銆?
+| 鐢ㄩ€?| 鍦板潃 |
 |---|---|
-| 版本契约（客户端检查更新） | `https://sq.kashic.cn/p/loliapp/version4.json` |
-| 契约最新版（含 sha256） | `https://sq.kashic.cn/p/loliapp/latest.json` |
-| 应用商店列表 | `https://sq.kashic.cn/p/loliapp/files/shops.json` |
-| 版本信息日志 | `https://sq.kashic.cn/p/loliapp/files/versionInfo.txt` |
-| 遗留 `version.json` | `https://sq.kashic.cn/p/loliapp/files/version.json` |
-| 资产（AMR / 词库等） | `https://sq.kashic.cn/p/loliapp/files/<文件名>` |
+| 鐗堟湰濂戠害锛堝鎴风妫€鏌ユ洿鏂帮級 | `https://sq.kashic.cn/p/loliapp/version4.json` |
+| 濂戠害鏈€鏂扮増锛堝惈 sha256锛?| `https://sq.kashic.cn/p/loliapp/latest.json` |
+| 搴旂敤鍟嗗簵鍒楄〃 | `https://sq.kashic.cn/p/loliapp/files/shops.json` |
+| 鐗堟湰淇℃伅鏃ュ織 | `https://sq.kashic.cn/p/loliapp/files/versionInfo.txt` |
+| 閬楃暀 `version.json` | `https://sq.kashic.cn/p/loliapp/files/version.json` |
+| 璧勪骇锛圓MR / 璇嶅簱绛夛級 | `https://sq.kashic.cn/p/loliapp/files/<鏂囦欢鍚?` |
 
-要点：
+瑕佺偣锛?
+- **kashic 鐨勮矾寰勬ā鍨嬪拰鏃х珯涓嶄竴鏍?*锛氬彧鏈?*鏈嶅姟绔敓鎴愮殑濂戠害**鍦?`/p/<slug>/` 涓?  锛坄version4.json`銆乣latest.json`锛夛紝**鍏朵綑涓€鍒囨枃浠?*閮藉湪 `/p/<slug>/files/` 涓?  锛坄shops.json`銆乣versionInfo.txt`銆乣version.json`銆丄MR銆佽瘝搴撯€︹€︼級銆?  鎶婇潤鎬佹枃浠舵嫾鍒?`/p/<slug>/` 涓婁細 **404** 鈥斺€?杩欐槸鏈鎼縼瀹為檯韪╁埌鐨勫潙锛屾敼鍦板潃鏃跺姟蹇呴€愪釜 curl 楠岃瘉銆?- 鍥犳 `ui/src/res/base.js` 鏈変袱涓熀鍧€甯搁噺锛歚APP_UPDATE_BASE_URL`锛堢敓鎴愮殑濂戠害锛変笌
+  `APP_UPDATE_FILES_BASE_URL`锛堥潤鎬佹枃浠讹級锛涘洓绫诲湴鍧€鐢?`APP_VERSION2_URL`銆乣SHOP_LIST_URL`銆?  `APP_VERSION_INFO_URL`銆乣APP_VERSION_JSON_URL` 鍒嗗埆鎷煎嚭锛屼笅杞借蛋 `createAppDownloadUrl()`銆?  `ui/src/pages/apps/onion/base.js` 鏈変竴浠藉巻鍙叉嫹璐濓紝鍚屾鏀广€?- `version4.json` 涓庢棫绔欏悓褰細`{version, version_cvi, version_cva, version_loli, version_rk, version_rka}`锛?  瀹㈡埛绔寜鏈哄瀷鍙栧叾涓竴涓紙`version` 鏄粯璁ゅ€硷級銆?- **璧勪骇鏂囦欢鍚嶅繀椤绘寜瑙勫垯鍛藉悕**锛歚loli_v<鐗堟湰>.amr`锛圕VI 鏈哄瀷鏄?`cvi_v<鐗堟湰>.amr`锛夆€斺€?  瀹㈡埛绔氨鏄収杩欎釜瑙勫垯鎷间笅杞藉湴鍧€鐨勶紝鏀瑰悕瀛椾細 404銆?- **璁剧疆椤电殑銆岀増鏈洿鏂拌褰曘€嶈鐨勬槸 `/p/loliapp/files/versionInfo.txt`**锛堢函鏂囨湰锛屽鎴风
+  `settings.vue#parseChangelog` 鎸?`# vX.Y.Z` 鍒嗗潡娓叉煋锛夛紝**涓嶆槸**鍙戝竷濂戠害閲岀殑 `notes`銆?  鍙帹 `components` 涓嶆洿鏂拌繖浠芥枃浠讹紝绗斾笂灏卞彧浼氬彉鐗堟湰鍙枫€佺湅涓嶅埌鏇存柊璁板綍 鈥斺€?瑙佸彂甯冩祦绋嬬 6 姝ャ€?
+### 鍙戝竷涓€涓柊鐗堟湰
 
-- **kashic 的路径模型和旧站不一样**：只有**服务端生成的契约**在 `/p/<slug>/` 下
-  （`version4.json`、`latest.json`），**其余一切文件**都在 `/p/<slug>/files/` 下
-  （`shops.json`、`versionInfo.txt`、`version.json`、AMR、词库……）。
-  把静态文件拼到 `/p/<slug>/` 上会 **404** —— 这是本次搬迁实际踩到的坑，改地址时务必逐个 curl 验证。
-- 因此 `ui/src/res/base.js` 有两个基址常量：`APP_UPDATE_BASE_URL`（生成的契约）与
-  `APP_UPDATE_FILES_BASE_URL`（静态文件）；四类地址由 `APP_VERSION2_URL`、`SHOP_LIST_URL`、
-  `APP_VERSION_INFO_URL`、`APP_VERSION_JSON_URL` 分别拼出，下载走 `createAppDownloadUrl()`。
-  `ui/src/pages/apps/onion/base.js` 有一份历史拷贝，同步改。
-- `version4.json` 与旧站同形：`{version, version_cvi, version_cva, version_loli, version_rk, version_rka}`，
-  客户端按机型取其中一个（`version` 是默认值）。
-- **资产文件名必须按规则命名**：`loli_v<版本>.amr`（CVI 机型是 `cvi_v<版本>.amr`）——
-  客户端就是照这个规则拼下载地址的，改名字会 404。
-- **设置页的「版本更新记录」读的是 `/p/loliapp/files/versionInfo.txt`**（纯文本，客户端
-  `settings.vue#parseChangelog` 按 `# vX.Y.Z` 分块渲染），**不是**发布契约里的 `notes`。
-  只推 `components` 不更新这份文件，笔上就只会变版本号、看不到更新记录 —— 见发布流程第 6 步。
-
-### 发布一个新版本
-
-1. 改版本号：`ui/src/res/version.js` 的 `nowVersion`，并同步 `ui/package.json` 的 `version`；
-2. 构建出 `ui/<appid>.<ver>.amr`，改名为 `loli_v<版本>.amr`，算 `sha256`；
-3. 用**分发 key**（管理员在 kashic 后台签发，只显示一次，**不要写进仓库**，从环境变量读）推送：
+1. 鏀圭増鏈彿锛歚ui/src/res/version.js` 鐨?`nowVersion`锛屽苟鍚屾 `ui/package.json` 鐨?`version`锛?2. 鏋勫缓鍑?`ui/<appid>.<ver>.amr`锛屾敼鍚嶄负 `loli_v<鐗堟湰>.amr`锛岀畻 `sha256`锛?3. 鐢?*鍒嗗彂 key**锛堢鐞嗗憳鍦?kashic 鍚庡彴绛惧彂锛屽彧鏄剧ず涓€娆★紝**涓嶈鍐欒繘浠撳簱**锛屼粠鐜鍙橀噺璇伙級鎺ㄩ€侊細
 
    ```sh
    curl -s -X POST https://sq.kashic.cn/api/projects/loliapp/releases \
      -H "Authorization: Bearer $KASHIC_HUB_KEY" \
-     -F "version=1.15.0" -F "notes=更新说明" -F "channel=stable" \
+     -F "version=1.15.0" -F "notes=鏇存柊璇存槑" -F "channel=stable" \
      -F "file=@./loli_v1.15.0.amr"
    ```
 
-   多机型项目也可以按**分量**逐个推（每个分量成为当前版本的一个资产）：
-
+   澶氭満鍨嬮」鐩篃鍙互鎸?*鍒嗛噺**閫愪釜鎺紙姣忎釜鍒嗛噺鎴愪负褰撳墠鐗堟湰鐨勪竴涓祫浜э級锛?
    ```sh
    curl -s -X POST https://sq.kashic.cn/api/projects/loliapp/components \
      -H "Authorization: Bearer $KASHIC_HUB_KEY" \
      -F "name=loli" -F "version=1.15.0" -F "file=@./loli_v1.15.0.amr"
    ```
 
-4. **回读契约核对**（这步不能省）：`curl -s https://sq.kashic.cn/p/loliapp/latest.json`
-   的 `tag_name` 与资产 `digest` 必须和本地 `sha256` 一致，才算发布成功。
-5. **再 spot-check 一遍设备真正会打的地址**（全部要 200）：`version4.json`、
-   `files/shops.json`、`files/versionInfo.txt`、`files/version.json`、`files/loli_v<版本>.amr`。
-   `version4.json` 里只有被推送的机型版本会变（本项目按分量推 `loli` 时，`version_loli` 与
-   默认 `version` 更新，`version_cvi` 等保持旧值 —— 这正是「只给有包的机型发更新」）。
-   注意回读要等一两秒，服务端契约不是瞬时刷新。
-
-6. **更新记录（`versionInfo.txt`）**：把新版本块加到这份纯文本**最前面**（格式 `# vX.Y.Z`，
-   下面 `重要：` / `新增功能：` / `优化修复：` 各一段、条目用 `-` 开头），再用同一个
-   components 接口上传 —— **文件名保持不变即原地替换**（资产名就是上传的文件名）：
+4. **鍥炶濂戠害鏍稿**锛堣繖姝ヤ笉鑳界渷锛夛細`curl -s https://sq.kashic.cn/p/loliapp/latest.json`
+   鐨?`tag_name` 涓庤祫浜?`digest` 蹇呴』鍜屾湰鍦?`sha256` 涓€鑷达紝鎵嶇畻鍙戝竷鎴愬姛銆?5. **鍐?spot-check 涓€閬嶈澶囩湡姝ｄ細鎵撶殑鍦板潃**锛堝叏閮ㄨ 200锛夛細`version4.json`銆?   `files/shops.json`銆乣files/versionInfo.txt`銆乣files/version.json`銆乣files/loli_v<鐗堟湰>.amr`銆?   `version4.json` 閲屽彧鏈夎鎺ㄩ€佺殑鏈哄瀷鐗堟湰浼氬彉锛堟湰椤圭洰鎸夊垎閲忔帹 `loli` 鏃讹紝`version_loli` 涓?   榛樿 `version` 鏇存柊锛宍version_cvi` 绛変繚鎸佹棫鍊?鈥斺€?杩欐鏄€屽彧缁欐湁鍖呯殑鏈哄瀷鍙戞洿鏂般€嶏級銆?   娉ㄦ剰鍥炶瑕佺瓑涓€涓ょ锛屾湇鍔＄濂戠害涓嶆槸鐬椂鍒锋柊銆?
+6. **鏇存柊璁板綍锛坄versionInfo.txt`锛?*锛氭妸鏂扮増鏈潡鍔犲埌杩欎唤绾枃鏈?*鏈€鍓嶉潰**锛堟牸寮?`# vX.Y.Z`锛?   涓嬮潰 `閲嶈锛歚 / `鏂板鍔熻兘锛歚 / `浼樺寲淇锛歚 鍚勪竴娈点€佹潯鐩敤 `-` 寮€澶达級锛屽啀鐢ㄥ悓涓€涓?   components 鎺ュ彛涓婁紶 鈥斺€?**鏂囦欢鍚嶄繚鎸佷笉鍙樺嵆鍘熷湴鏇挎崲**锛堣祫浜у悕灏辨槸涓婁紶鐨勬枃浠跺悕锛夛細
 
    ```sh
    curl -s -X POST https://sq.kashic.cn/api/projects/loliapp/components \
@@ -149,57 +87,37 @@ kashic-hub**：`https://sq.kashic.cn`，本项目 slug = `loliapp`。
      -F "name=versionInfo.txt" -F "version=1.15.1" -F "file=@./versionInfo.txt"
    ```
 
-   实测副作用：服务端会把它当成一个「分量」，于是 `version4.json` 多出一个
-   `version_versionInfo.txt` 键、`latest.json` 多列一个资产；**客户端只读 `version` / `version_cvi`，
-   对更新判定没有影响**（上传前建议先把旧的那份留个本地备份）。
+   瀹炴祴鍓綔鐢細鏈嶅姟绔細鎶婂畠褰撴垚涓€涓€屽垎閲忋€嶏紝浜庢槸 `version4.json` 澶氬嚭涓€涓?   `version_versionInfo.txt` 閿€乣latest.json` 澶氬垪涓€涓祫浜э紱**瀹㈡埛绔彧璇?`version` / `version_cvi`锛?   瀵规洿鏂板垽瀹氭病鏈夊奖鍝?*锛堜笂浼犲墠寤鸿鍏堟妸鏃х殑閭ｄ唤鐣欎釜鏈湴澶囦唤锛夈€?
+璁惧渚ч摼璺細鎷?`version4.json` 姣旂増鏈?鈫?鎷?`loli_v<鏂扮増鏈?.amr` 鈫?浠?`/p/loliapp/files/` 涓嬭浇 鈫?浜ょ粰 Shell 鎵ц `miniapp_cli install` 瑁呰繘 A/B 妲斤紙杩愯涓殑灏忕▼搴忚閲嶅惎杩愯鏃舵墠鎹㈡垚鏂板寘锛夈€?
+### 鏃у潃鎼縼璁板綍锛?026-09-25锛?
+鏃у垎鍙戠珯 `https://sq.loliyo.cc/a/posc`锛堝绾︿笌璧勪骇鍚岀洰褰曪級涓?`https://sq.loliyc.com/a/posc`锛堥仐鐣欙級
+鍗冲皢杩囨湡锛屽凡杩佸埌涓婇潰鐨?kashic 鍦板潃銆傞€愰」鏍稿缁撴灉锛堟棫绔欒矾寰?鈫?鏂扮珯璺緞锛夛細
 
-设备侧链路：拉 `version4.json` 比版本 → 拼 `loli_v<新版本>.amr` → 从 `/p/loliapp/files/` 下载 →
-交给 Shell 执行 `miniapp_cli install` 装进 A/B 槽（运行中的小程序要重启运行时才换成新包）。
-
-### 旧址搬迁记录（2026-09-25）
-
-旧分发站 `https://sq.loliyo.cc/a/posc`（契约与资产同目录）与 `https://sq.loliyc.com/a/posc`（遗留）
-即将过期，已迁到上面的 kashic 地址。逐项核对结果（旧站路径 → 新站路径）：
-
-| 资源 | 旧站 | kashic | 处理 |
+| 璧勬簮 | 鏃х珯 | kashic | 澶勭悊 |
 |---|---|---|---|
-| `version4.json` | `/a/posc/version4.json` 200 | `/p/loliapp/version4.json` 200，**服务端生成**、已报 1.15.0 | 已迁 |
-| `shops.json` | `/a/posc/shops.json` 200 | `/p/loliapp/files/shops.json` 200（6059B，内容一致） | 已迁 |
-| `versionInfo.txt` | `/a/posc/versionInfo.txt` 200 | `/p/loliapp/files/versionInfo.txt` 200（10287B，内容一致） | 已迁 |
-| `version.json` | 遗留站 404 | `/p/loliapp/files/version.json` 200 | 已迁 |
-| AMR（`loli_` / `cvi_` / `cva_` / `rka_` / `rk_`） | `/a/posc/<文件>` 200 | `/p/loliapp/files/<文件>` 200，sha256 一致 | 已迁 |
-| Rime 词库 `wanxiang-pure-17.2.5+loli.1.zip` | `/a/posc/…` 200 | `/p/loliapp/files/…` 200，sha256 一致（`a7c5a9ec…`） | 已迁 |
-| `a.tar`（`pages/apps/webui.vue` 的网页包） | **404** | 无此文件 | 两边都没有，属早已失效的引用，本次未处理 |
-| `spell_dict.txt`（`app.js` 的拼写词典） | **404** | 无此文件 | 同上 |
+| `version4.json` | `/a/posc/version4.json` 200 | `/p/loliapp/version4.json` 200锛?*鏈嶅姟绔敓鎴?*銆佸凡鎶?1.15.0 | 宸茶縼 |
+| `shops.json` | `/a/posc/shops.json` 200 | `/p/loliapp/files/shops.json` 200锛?059B锛屽唴瀹逛竴鑷达級 | 宸茶縼 |
+| `versionInfo.txt` | `/a/posc/versionInfo.txt` 200 | `/p/loliapp/files/versionInfo.txt` 200锛?0287B锛屽唴瀹逛竴鑷达級 | 宸茶縼 |
+| `version.json` | 閬楃暀绔?404 | `/p/loliapp/files/version.json` 200 | 宸茶縼 |
+| AMR锛坄loli_` / `cvi_` / `cva_` / `rka_` / `rk_`锛?| `/a/posc/<鏂囦欢>` 200 | `/p/loliapp/files/<鏂囦欢>` 200锛宻ha256 涓€鑷?| 宸茶縼 |
+| Rime 璇嶅簱 `wanxiang-pure-17.2.5+loli.1.zip` | `/a/posc/鈥 200 | `/p/loliapp/files/鈥 200锛宻ha256 涓€鑷达紙`a7c5a9ec鈥锛?| 宸茶縼 |
+| `a.tar`锛坄pages/apps/webui.vue` 鐨勭綉椤靛寘锛?| **404** | 鏃犳鏂囦欢 | 涓よ竟閮芥病鏈夛紝灞炴棭宸插け鏁堢殑寮曠敤锛屾湰娆℃湭澶勭悊 |
+| `spell_dict.txt`锛坄app.js` 鐨勬嫾鍐欒瘝鍏革級 | **404** | 鏃犳鏂囦欢 | 鍚屼笂 |
 
-也就是说：**更新链路（版本契约 + 商店列表 + AMR + 词库）已经全部不在旧站上了**；剩下两处旧站引用
-本来就已经 404，功能和本次搬迁无关。要复活它们，需要先把文件本身找回来再发布。
-
-## 部署到设备
-
+涔熷氨鏄锛?*鏇存柊閾捐矾锛堢増鏈绾?+ 鍟嗗簵鍒楄〃 + AMR + 璇嶅簱锛夊凡缁忓叏閮ㄤ笉鍦ㄦ棫绔欎笂浜?*锛涘墿涓嬩袱澶勬棫绔欏紩鐢?鏈潵灏卞凡缁?404锛屽姛鑳藉拰鏈鎼縼鏃犲叧銆傝澶嶆椿瀹冧滑锛岄渶瑕佸厛鎶婃枃浠舵湰韬壘鍥炴潵鍐嶅彂甯冦€?
+## 閮ㄧ讲鍒拌澶?
 ```sh
 adb push <app>.amr /userdisk/Favorite/8001687764241342.amr
 adb shell miniapp_cli install /userdisk/Favorite/8001687764241342.amr
-adb shell miniapp_cli start 8001687764241342 index            # 正常启动计算器
-adb shell miniapp_cli start 8001687764241342 apps_qqbot_entry # 直接进笔上 QQ 入口
+adb shell miniapp_cli start 8001687764241342 index            # 姝ｅ父鍚姩璁＄畻鍣?adb shell miniapp_cli start 8001687764241342 apps_qqbot_entry # 鐩存帴杩涚瑪涓?QQ 鍏ュ彛
 ```
 
-装机经验（真机踩过）：
-
-- 设备端偏好文件在
-  `/userdisk/secondary/miniapp/data/mini_app/pkg/8001687764241342/data/sharedpreferences/preferences.json`。
-  **直接 `adb pull` 会截断**，要先在设备上 `cp` 到 `/tmp` 再拉；重装后 `mkdir -p` 目录再
-  `push` 回去并 `chmod 644`。
-- `miniapp_cli uninstall` 会清掉 Falcon 存储（`preferences.json` 从 ~6KB 变 174B），
-  重装后要重新登录；原生 Dbase（`/userdisk/loli/datas`）不受影响。
-- 同版本号重装也生效（走 A/B 槽），不必先 uninstall。
-- **装完要重启运行时才跑新代码**，不要 `adb reboot`（每次重启都要重新授权 / 重新扫码）。
-
-## 交叉编译原生库（X7 / aarch64）
-
-设备为 Buildroot glibc 2.36，libstdc++ 最高 GLIBCXX_3.4.29（GCC 11）。
-**必须静态链接 libstdc++**，否则 dlopen 报 `GLIBCXX_3.4.30 not found`：
-
+瑁呮満缁忛獙锛堢湡鏈鸿俯杩囷級锛?
+- 璁惧绔亸濂芥枃浠跺湪
+  `/userdisk/secondary/miniapp/data/mini_app/pkg/8001687764241342/data/sharedpreferences/preferences.json`銆?  **鐩存帴 `adb pull` 浼氭埅鏂?*锛岃鍏堝湪璁惧涓?`cp` 鍒?`/tmp` 鍐嶆媺锛涢噸瑁呭悗 `mkdir -p` 鐩綍鍐?  `push` 鍥炲幓骞?`chmod 644`銆?- `miniapp_cli uninstall` 浼氭竻鎺?Falcon 瀛樺偍锛坄preferences.json` 浠?~6KB 鍙?174B锛夛紝
+  閲嶈鍚庤閲嶆柊鐧诲綍锛涘師鐢?Dbase锛坄/userdisk/loli/datas`锛変笉鍙楀奖鍝嶃€?- 鍚岀増鏈彿閲嶈涔熺敓鏁堬紙璧?A/B 妲斤級锛屼笉蹇呭厛 uninstall銆?- **瑁呭畬瑕侀噸鍚繍琛屾椂鎵嶈窇鏂颁唬鐮?*锛屼笉瑕?`adb reboot`锛堟瘡娆￠噸鍚兘瑕侀噸鏂版巿鏉?/ 閲嶆柊鎵爜锛夈€?
+## 浜ゅ弶缂栬瘧鍘熺敓搴擄紙X7 / aarch64锛?
+璁惧涓?Buildroot glibc 2.36锛宭ibstdc++ 鏈€楂?GLIBCXX_3.4.29锛圙CC 11锛夈€?**蹇呴』闈欐€侀摼鎺?libstdc++**锛屽惁鍒?dlopen 鎶?`GLIBCXX_3.4.30 not found`锛?
 ```sh
 cd jsapi
 cmake -B build_docker \
@@ -212,19 +130,11 @@ cmake --build build_docker -j4
 cp build_docker/libjsapi_bridge.so produce/libjsapi_bridge_x7.so
 ```
 
-（Debian bookworm 的 `gcc-aarch64-linux-gnu` 工具链与设备 glibc 2.36 匹配。）
+锛圖ebian bookworm 鐨?`gcc-aarch64-linux-gnu` 宸ュ叿閾句笌璁惧 glibc 2.36 鍖归厤銆傦級
 
-## 已知平台限制（X7）
+## 宸茬煡骞冲彴闄愬埗锛圶7锛?
+- `<hole>` 鐨勭┛閫忓尯鍩燂紙alpha=0锛夊湪鍏冪礌鍗歌浇/缂╂斁鍚?*涓嶄細閲嶇粯**锛岄〉闈㈠瓨缁湡鍐?  鏃犳硶鎰堝悎銆侭 绔欏唴宓屾挱鏀惧叧闂悗閫氳繃鏁翠綋閲嶆寕鍒楄〃瀛愭爲锛坄contentEpoch`锛変互鏂扮粯鍒?  鍐呭瑕嗙洊锛屽壇浣滅敤鏄垪琛ㄥ洖鍒伴《閮ㄣ€?- 鍘熺敓 `Video.cleanup()` 闇€绛夊緟绠＄嚎杩佺Щ鍒?`GST_STATE_NULL` 鍐嶉噴鏀撅紝鍚﹀垯
+  kmssink 鐨?DRM 瑙嗛骞抽潰涓嶄細绂佺敤锛屽仠姝㈠悗娈嬬暀榛戝抚銆?- `video-player` 缁勪欢鍐呴儴瀛愭爲浼氳 `.ov` 寮圭獥閬僵鐩栦綇锛岄渶瑕佹覆鏌撳湪瑙嗛涓婃柟鐨?  UI锛堝脊骞?鎺у埗鏍忥級蹇呴』鏀惧埌椤甸潰鏍瑰眰锛坺Index > hole 鐨?10000锛夈€?
+## 閰嶇疆
 
-- `<hole>` 的穿透区域（alpha=0）在元素卸载/缩放后**不会重绘**，页面存续期内
-  无法愈合。B 站内嵌播放关闭后通过整体重挂列表子树（`contentEpoch`）以新绘制
-  内容覆盖，副作用是列表回到顶部。
-- 原生 `Video.cleanup()` 需等待管线迁移到 `GST_STATE_NULL` 再释放，否则
-  kmssink 的 DRM 视频平面不会禁用，停止后残留黑帧。
-- `video-player` 组件内部子树会被 `.ov` 弹窗遮罩盖住，需要渲染在视频上方的
-  UI（弹幕/控制栏）必须放到页面根层（zIndex > hole 的 10000）。
-
-## 配置
-
-`/etc/miniapp/resources/cfg.json` 支持 `width/height/direction/xoffset/yoffset`，
-原生侧 `Shell.getScreenSize()` 会全部返回，视频坐标按其旋转/偏移映射。
+`/etc/miniapp/resources/cfg.json` 鏀寔 `width/height/direction/xoffset/yoffset`锛?鍘熺敓渚?`Shell.getScreenSize()` 浼氬叏閮ㄨ繑鍥烇紝瑙嗛鍧愭爣鎸夊叾鏃嬭浆/鍋忕Щ鏄犲皠銆?
