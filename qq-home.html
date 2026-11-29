@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>QQ</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: #ededf0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ===== 手机外壳（桌面预览用，手机上自动撑满） ===== */
+  .phone {
+    width: 100%;
+    max-width: 414px;
+    height: 100%;
+    max-height: 896px;
+    background: #f7f7f8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  }
+  @media (max-width: 414px), (max-height: 896px) {
+    .phone { box-shadow: none; max-height: none; }
+  }
+
+  /* ===== 顶部栏 ===== */
+  .header {
+    background: linear-gradient(180deg, #12b7f5 0%, #12a9ef 100%);
+    padding: 14px 16px 0;
+    flex-shrink: 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+  }
+  .header-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    overflow: hidden;
+  }
+  .header-title {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .header-plus {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .header-plus svg { width: 24px; height: 24px; }
+
+  /* ===== 搜索框 ===== */
+  .search-wrap { padding: 10px 0 12px; }
+  .search-bar {
+    height: 34px;
+    background: rgba(255, 255, 255, .92);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8e8e93;
+    font-size: 14px;
+  }
+  .search-bar svg { width: 16px; height: 16px; margin-right: 6px; }
+
+  /* ===== 列表区 ===== */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    background: #fff;
+  }
+  .content::-webkit-scrollbar { width: 0; }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #fff;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .cell:active { background: #f2f2f4; }
+  .cell + .cell { border-top: 1px solid #f2f2f4; }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    position: relative;
+  }
+  .avatar.group { border-radius: 12px; }
+  .avatar .dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #ff3b30;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+  }
+
+  .cell-main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 12px;
+  }
+  .cell-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cell-name {
+    font-size: 16px;
+    color: #1c1c1e;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cell-time {
+    font-size: 12px;
+    color: #b2b2b8;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .cell-preview {
+    font-size: 14px;
+    color: #8e8e93;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cell-preview .mute-badge {
+    display: inline-block;
+    background: #d1d1d6;
+    color: #fff;
+    font-size: 10px;
+    border-radius: 4px;
+    padding: 1px 4px;
+    margin-right: 5px;
+    vertical-align: 1px;
+  }
+
+  /* 联系人分组标题 */
+  .group-title {
+    padding: 10px 16px 6px;
+    font-size: 13px;
+    color: #8e8e93;
+    background: #f7f7f8;
+  }
+  .contact-item .cell-preview { font-size: 13px; }
+  .online-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #34c759;
+    border: 2px solid #fff;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  /* ===== 底部选项卡 ===== */
+  .tabbar {
+    height: 56px;
+    background: #fff;
+    border-top: 1px solid #e5e5ea;
+    display: flex;
+    flex-shrink: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #8e8e93;
+    transition: color .15s;
+    position: relative;
+  }
+  .tab svg { width: 26px; height: 26px; }
+  .tab-label { font-size: 11px; margin-top: 3px; }
+  .tab.active { color: #12b7f5; }
+  .tab .tab-badge {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 6px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #ff3b30;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #fff;
+  }
+
+  .page { display: none; height: 100%; overflow-y: auto; }
+  .page.show { display: block; }
+  .page::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- 顶部 -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-avatar">🐧</div>
+      <div class="header-title" id="headerTitle">消息</div>
+      <div class="header-plus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>
+        </svg>
+        搜索
+      </div>
+    </div>
+  </div>
+
+  <!-- 内容区 -->
+  <div class="content">
+
+    <!-- 消息 -->
+    <div class="page show" id="page-msg">
+      <div class="cell">
+        <div class="avatar" style="background:linear-gradient(135deg,#ffd54f,#ffb300)">🌞<span class="dot">3</span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">张三</span><span class="cell-time">14:32</span></div>
+          <div class="cell-preview">晚上一起吃饭吗？老地方</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar" style="background:linear-gradient(135deg,#81c784,#43a047)">📷<span class="dot">12</span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">摄影交流群</span><span class="cell-time">13:05</span></div>
+          <div class="cell-preview">[图片] 今天拍的日落，直出无修</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar" style="background:linear-gradient(135deg,#64b5f6,#1e88e5)">🎮</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">李四</span><span class="cell-time">12:47</span></div>
+          <div class="cell-preview">新赛季冲分不？</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar" style="background:linear-gradient(135deg,#ba68c8,#8e24aa)">🎵</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">王五</span><span class="cell-time">昨天</span></div>
+          <div class="cell-preview"><span class="mute-badge">静音</span>分享了一首歌给你</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar" style="background:linear-gradient(135deg,#4db6ac,#00897b)">💼</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">文件传输助手</span><span class="cell-time">昨天</span></div>
+          <div class="cell-preview">[文件] 周报-2026年第10周.docx</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar" style="background:linear-gradient(135deg,#e57373,#e53935)">❤️</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">老妈</span><span class="cell-time">周一</span></div>
+          <div class="cell-preview">记得多穿点，降温了</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 群聊 -->
+    <div class="page" id="page-group">
+      <div class="cell">
+        <div class="avatar group" style="background:linear-gradient(135deg,#4fc3f7,#0288d1)">👨‍👩‍👧‍👦<span class="dot">99+</span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">相亲相爱一家人</span><span class="cell-time">15:01</span></div>
+          <div class="cell-preview">大姨：周末回来吃饭啊</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar group" style="background:linear-gradient(135deg,#aed581,#689f38)">🏀<span class="dot">5</span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">周末球局</span><span class="cell-time">11:20</span></div>
+          <div class="cell-preview">老赵：周六下午三点，老球馆</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar group" style="background:linear-gradient(135deg,#fff176,#fbc02d)">📚</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">高三(2)班</span><span class="cell-time">昨天</span></div>
+          <div class="cell-preview"><span class="mute-badge">静音</span>班长：同学聚会接龙</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar group" style="background:linear-gradient(135deg,#90a4ae,#546e7a)">💻<span class="dot">2</span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">前端技术交流</span><span class="cell-time">昨天</span></div>
+          <div class="cell-preview">有人用过这个框架吗？</div>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="avatar group" style="background:linear-gradient(135deg,#f48fb1,#e91e63)">🐱</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">云吸猫俱乐部</span><span class="cell-time">周二</span></div>
+          <div class="cell-preview">[图片] 我家主子又胖了</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 联系人 -->
+    <div class="page" id="page-contact">
+      <div class="group-title">特别关心</div>
+      <div class="cell contact-item">
+        <div class="avatar" style="background:linear-gradient(135deg,#ff8a65,#f4511e)">⭐<span class="online-dot"></span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">小陈</span></div>
+          <div class="cell-preview">[在线] 今天也要加油鸭</div>
+        </div>
+      </div>
+      <div class="group-title">我的好友 (4)</div>
+      <div class="cell contact-item">
+        <div class="avatar" style="background:linear-gradient(135deg,#9575cd,#5e35b1)">🌙<span class="online-dot"></span></div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">夜猫子</span></div>
+          <div class="cell-preview">[在线] 签名：代码与诗</div>
+        </div>
+      </div>
+      <div class="cell contact-item">
+        <div class="avatar" style="background:linear-gradient(135deg,#4dd0e1,#00acc1)">🐟</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">摸鱼达人</span></div>
+          <div class="cell-preview">[离开] 摸鱼中，勿cue</div>
+        </div>
+      </div>
+      <div class="cell contact-item">
+        <div class="avatar" style="background:linear-gradient(135deg,#ffb74d,#fb8c00)">🍊</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">橘子</span></div>
+          <div class="cell-preview">[离线] 签名：暂无</div>
+        </div>
+      </div>
+      <div class="cell contact-item">
+        <div class="avatar" style="background:linear-gradient(135deg,#a1887f,#6d4c41)">☕</div>
+        <div class="cell-main">
+          <div class="cell-row"><span class="cell-name">老周</span></div>
+          <div class="cell-preview">[离线] 签名：喝茶看报</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 底部选项卡 -->
+  <div class="tabbar">
+    <div class="tab active" data-page="page-msg" data-title="消息">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.2-4.1A8.5 8.5 0 1 1 21 11.5z"/>
+      </svg>
+      <span class="tab-label">消息</span>
+      <span class="tab-badge">15</span>
+    </div>
+    <div class="tab" data-page="page-group" data-title="群聊">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/>
+        <circle cx="10" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span class="tab-label">群聊</span>
+    </div>
+    <div class="tab" data-page="page-contact" data-title="联系人">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+        <path d="M8 17c.8-2 2.2-3 4-3s3.2 1 4 3"/>
+      </svg>
+      <span class="tab-label">联系人</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('show'); });
+      document.getElementById(tab.dataset.page).classList.add('show');
+      document.getElementById('headerTitle').textContent = tab.dataset.title;
+    });
+  });
+</script>
+</body>
+</html>
