@@ -416,7 +416,7 @@
 
           <div class="modal-btns">
             <div class="modal-btn modal-btn-primary" @click="connectWS">
-              <text class="modal-btn-txt">{{ wsConnected ? '重新连接' : '连接' }}</text>
+              <text class="modal-btn-txt modal-btn-t-solid">{{ wsConnected ? '重新连接' : '连接' }}</text>
             </div>
             <div class="modal-btn modal-btn-danger" @click="disconnectWS">
               <text class="modal-btn-txt">断开</text>
@@ -4738,4 +4738,7 @@ export default {
 .online-dot-c { background-color: #3FD98B; }
 .search-add-txt { color: #06251F; }
 .iv-save-txt { color: #06251F; }
+/* 主确认键：亮薄荷渐变 + 深色字（新增 modal-btn-t-solid） */
+.modal-btn-primary { background-color: #2BD4B0; background-image: linear-gradient(135deg, #2BD4B0 0%, #9DF2DA 100%); border-width: 1px; border-color: rgba(157, 242, 218, 0.72); }
+.modal-btn-t-solid { color: #06251F; font-weight: bold; }
 </style>

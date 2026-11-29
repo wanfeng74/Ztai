@@ -388,7 +388,7 @@
 
               <div class="modal-btns">
                 <div class="modal-btn modal-btn-primary" @click="onConnectClick">
-                  <text class="modal-btn-txt">{{ rcWsConnected ? '重连' : '连接' }}</text>
+                  <text class="modal-btn-txt modal-btn-t-solid">{{ rcWsConnected ? '重连' : '连接' }}</text>
                 </div>
                 <div class="modal-btn modal-btn-danger" @click="onDisconnectClick">
                   <text class="modal-btn-txt">断开</text>
@@ -3542,4 +3542,7 @@ export default {
 .sys-dot { color: #8C9AB4; }
 .rail-fab-busy-txt { color: #9DF2DA; }
 .splash-title { letter-spacing: 2px; }
+/* 主确认键：亮薄荷渐变 + 深色字（新增 modal-btn-t-solid） */
+.modal-btn-primary { background-color: #2BD4B0; background-image: linear-gradient(135deg, #2BD4B0 0%, #9DF2DA 100%); border-width: 1px; border-color: rgba(157, 242, 218, 0.72); }
+.modal-btn-t-solid { color: #06251F; font-weight: bold; }
 </style>

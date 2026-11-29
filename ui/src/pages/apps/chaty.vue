@@ -515,7 +515,7 @@
         </scroller>
         <div class="modal-btns">
           <div v-if="iAmGroupAdmin" class="modal-btn modal-btn-primary" @click="editGroupAnnouncementFlow">
-            <text class="modal-btn-txt">{{ groupAnnouncementData && groupAnnouncementData.has_announcement ? '编辑公告' : '发布公告' }}</text>
+            <text class="modal-btn-txt modal-btn-t-solid">{{ groupAnnouncementData && groupAnnouncementData.has_announcement ? '编辑公告' : '发布公告' }}</text>
           </div>
           <div class="modal-btn modal-btn-secondary" @click="groupAnnouncementView = false">
             <text class="modal-btn-txt">关闭</text>
@@ -597,7 +597,7 @@
         </scroller>
         <div class="modal-btns">
           <div class="modal-btn modal-btn-primary" @click="setupFixedConnection(true)">
-            <text class="modal-btn-txt">{{ wsConnected ? '重新连接' : '连接' }}</text>
+            <text class="modal-btn-txt modal-btn-t-solid">{{ wsConnected ? '重新连接' : '连接' }}</text>
           </div>
           <div class="modal-btn modal-btn-danger" @click="disconnectCurrentConnection">
             <text class="modal-btn-txt">断开</text>
@@ -3583,4 +3583,7 @@ export default {
 .search-add-txt { color: #06251F; }
 .iv-save-txt { color: #06251F; }
 .reply-preview-text { color: #E6EEFC; }
+/* 主确认键：亮薄荷渐变 + 深色字（新增 modal-btn-t-solid） */
+.modal-btn-primary { background-color: #2BD4B0; background-image: linear-gradient(135deg, #2BD4B0 0%, #9DF2DA 100%); border-width: 1px; border-color: rgba(157, 242, 218, 0.72); }
+.modal-btn-t-solid { color: #06251F; font-weight: bold; }
 </style>

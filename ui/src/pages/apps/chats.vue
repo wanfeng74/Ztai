@@ -269,8 +269,8 @@
           <text v-if="importStatus" class="modal-hint" style="text-align: left;">{{ importStatus }}</text>
         </scroller>
         <div class="modal-footer">
-          <div class="modal-btn" @click="showSettings = false">
-            <text class="modal-btn-t">完 成</text>
+          <div class="modal-btn modal-btn-solid" @click="showSettings = false">
+            <text class="modal-btn-t modal-btn-t-solid">完 成</text>
           </div>
         </div>
       </div>
@@ -3680,4 +3680,7 @@ export default {
 /* 补充：删除按钮危险色 + 标题字号 */
 .cl-del:active { background-color: rgba(255, 107, 97, 0.20); }
 .welcome-t1 { font-size: 19px; }
+/* 主确认键：亮薄荷渐变 + 深色字（新增 modal-btn-solid / modal-btn-t-solid） */
+.modal-btn-solid { background-color: #2BD4B0; background-image: linear-gradient(135deg, #2BD4B0 0%, #9DF2DA 100%); border-width: 1px; border-color: rgba(157, 242, 218, 0.72); }
+.modal-btn-t-solid { color: #06251F; font-weight: bold; }
 </style>
