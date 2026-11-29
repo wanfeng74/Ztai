@@ -16,6 +16,7 @@
         <div class="slide-page">
           <div class="panel current-panel">
             <div :class="['left-panel', 'anim-base', showAnim ? 'anim-active' : '']">
+              <text class="weather-brand">ZTAI · WEATHER</text>
               <text class="city-text">{{ city }}</text>
               <text class="time-text">{{ currentTime }}</text>
               <div class="today-range">
@@ -723,5 +724,219 @@ export default {
 
 .anim-active {
   opacity: 1;
+}
+/* ===== Ztai WeatherInfo v2 ===== */
+.weather-container {
+  width: 100%;
+  height: 266px;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #0A1222;
+}
+.weather-box {
+  width: 100%;
+  height: 266px;
+  flex-direction: column;
+}
+.weather-slider {
+  width: 100%;
+  height: 266px;
+}
+.slide-page {
+  width: 100%;
+  height: 266px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.panel {
+  width: 100%;
+  height: 266px;
+}
+.current-panel {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 266px;
+  padding: 18px 32px;
+}
+.left-panel {
+  flex-direction: column;
+  justify-content: center;
+  width: 46%;
+}
+.weather-brand {
+  color: #2BD4B0;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.city-text {
+  color: #E6EEFC;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.time-text {
+  color: #9DF2DA;
+  font-size: 15px;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.today-range {
+  flex-direction: row;
+  margin-top: 8px;
+}
+.today-high {
+  color: #FF6B61;
+  font-size: 15px;
+  margin-right: 12px;
+  letter-spacing: 1px;
+}
+.today-low {
+  color: #7C9CF5;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.right-panel {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+.temp-box {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.temp-text {
+  color: #E6EEFC;
+  font-size: 68px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+.unit-text {
+  color: #8C9AB4;
+  font-size: 24px;
+  margin-top: 8px;
+  margin-left: 4px;
+}
+.wind-text {
+  color: #8C9AB4;
+  font-size: 12px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.desc-text {
+  color: #9DF2DA;
+  font-size: 14px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.hourly-panel, .daily-panel {
+  flex-direction: column;
+  height: 266px;
+  padding-top: 38px;
+  padding-bottom: 8px;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.panel-title {
+  color: #8C9AB4;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.hourly-scroller, .daily-scroller {
+  flex-direction: row;
+  height: 190px;
+}
+.chart-container {
+  flex-direction: row;
+  position: relative;
+  height: 190px;
+}
+.hourly-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3240px;
+  height: 190px;
+}
+.daily-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 945px;
+  height: 190px;
+}
+.hourly-item, .daily-item {
+  width: 120px;
+  height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin-right: 15px;
+  padding-top: 8px;
+  background-color: transparent;
+}
+.hourly-time, .daily-date {
+  color: #8C9AB4;
+  font-size: 16px;
+  margin-bottom: 2px;
+  height: 22px;
+  letter-spacing: 1px;
+}
+.hourly-desc, .daily-desc {
+  color: #9DF2DA;
+  font-size: 13px;
+  lines: 1;
+  text-overflow: ellipsis;
+  text-align: center;
+  height: 22px;
+}
+.loading-box, .error-box {
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+.loading-text {
+  color: #8C9AB4;
+  font-size: 22px;
+  opacity: 0.6;
+  transition-property: opacity;
+  transition-duration: 800ms;
+  transition-timing-function: ease-in-out;
+}
+.error-text {
+  color: #FF6B61;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.retry-btn {
+  background-color: rgba(43, 212, 176, 0.14);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 28px;
+  padding-right: 28px;
+  border-radius: 18px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(43, 212, 176, 0.36);
+  justify-content: center;
+  align-items: center;
+}
+.retry-btn:active {
+  background-color: rgba(43, 212, 176, 0.26);
+}
+.retry-text {
+  color: #9DF2DA;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 </style>

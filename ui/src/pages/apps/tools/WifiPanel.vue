@@ -447,4 +447,127 @@ export default {
   color: #8E9099;
   font-size: 16px;
 }
+/* ===== Ztai WifiPanel v2 ===== */
+.page-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.wifi-panel {
+  width: 100%;
+  height: 100%;
+  padding: 40px 20px 16px 20px;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.wifi-header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.wifi-title {
+  color: #E6EEFC;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.wifi-actions {
+  flex-direction: row;
+  align-items: center;
+}
+.btn-icon {
+  background-color: #14233F;
+  padding: 6px 14px;
+  border-radius: 14px;
+  margin-left: 8px;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.14);
+}
+.btn-primary {
+  background-color: #2BD4B0;
+  border-color: rgba(157, 242, 218, 0.7);
+}
+.btn-primary-text {
+  color: #06251F;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.btn-text {
+  color: #9DF2DA;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.section-title {
+  color: #7C9CF5;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+.wifi-list {
+  flex: 1;
+  width: 100%;
+}
+.network-item {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #14233F;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.10);
+}
+.network-item:active {
+  background-color: #1B2745;
+}
+.active-network {
+  background-color: #123A45;
+  border-color: rgba(43, 212, 176, 0.42);
+}
+.net-info {
+  flex-direction: column;
+}
+.net-ssid {
+  color: #E6EEFC;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+.text-highlight {
+  color: #9DF2DA;
+}
+.net-desc {
+  color: #5E6E8C;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.active-net-desc {
+  color: #2BD4B0;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.net-rssi-icon {
+  color: #9DF2DA;
+  font-size: 16px;
+}
+.empty-state {
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+.empty-text {
+  color: #5E6E8C;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
 </style>

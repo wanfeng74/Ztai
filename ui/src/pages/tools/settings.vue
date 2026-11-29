@@ -358,7 +358,7 @@
               <text class="login-slogan">登录以同步数据与管理余额</text>
             </div>
 
-            <!-- 登录方式切换：chaty号+密码 / 手机号+验证码 -->
+            <!-- 登录方式切换：正太号+密码 / 手机号+验证码 -->
             <div style="display:flex;flex-direction:row;margin:0 14px 8px 14px;">
               <text :style="{ flex: 1, textAlign: 'center', fontSize: '14px', paddingTop: '8px', paddingBottom: '8px', color: loginMode === 'pw' ? '#4A90E2' : '#8C9AB4' }" @click="switchLoginMode('pw')">账号密码登录</text>
               <text :style="{ flex: 1, textAlign: 'center', fontSize: '14px', paddingTop: '8px', paddingBottom: '8px', color: loginMode === 'sms' ? '#4A90E2' : '#8C9AB4' }" @click="switchLoginMode('sms')">手机验证码登录</text>
@@ -372,7 +372,7 @@
                     <text class="item-title">账号</text>
                   </div>
                   <text class="login-input-display" :style="{ color: loginForm.id ? '#E6EEFC' : '#8C9AB4' }">
-                    {{ loginForm.id || 'chaty号 / 手机号' }}
+                    {{ loginForm.id || '正太号 / 手机号' }}
                   </text>
                 </div>
                 <div class="divider"></div>
@@ -425,7 +425,7 @@
               </div>
             </div>
 
-            <text class="login-footer-hint">chaty号+密码，或手机号+验证码</text>
+            <text class="login-footer-hint">正太号+密码，或手机号+验证码</text>
             <text class="login-register-hint">还没有账号？注册地址：auth.loliyc.com</text>
           </div>
 
@@ -437,7 +437,7 @@
                 <text class="login-logo-text">{{ (userInfo.nick || '?')[0] }}</text>
               </div>
               <text class="login-brand">{{ userInfo.nick || '已登录' }}</text>
-              <text class="login-slogan">chaty号 {{ userInfo.chaty_id || userInfo.id || '' }}</text>
+              <text class="login-slogan">正太号 {{ userInfo.chaty_id || userInfo.id || '' }}</text>
             </div>
 
             <text class="section-title">账号资产</text>
@@ -638,7 +638,7 @@
                   <text class="mp-k">之后接续</text>
                   <text class="mp-v">{{ seg.name }} 至 {{ memberDateText(seg.end) }}</text>
                 </div>
-                <text class="mp-desc" v-if="!isLoggedIn">未登录：请先在「账号」页用手机号或 chaty号登录，登录后才能兑换会员。</text>
+                <text class="mp-desc" v-if="!isLoggedIn">未登录：请先在「账号」页用手机号或 正太号登录，登录后才能兑换会员。</text>
               </div>
             </div>
           </div>
@@ -829,7 +829,7 @@ export default {
       loginLoading: false,
       loginRefreshLoading: false,
       loginError: '',
-      loginMode: 'pw', // pw=chaty号/手机号+密码  sms=手机号+验证码
+      loginMode: 'pw', // pw=正太号/手机号+密码  sms=手机号+验证码
       loginForm: {
         id: '',
         pw: ''
@@ -1192,7 +1192,7 @@ export default {
       if (this.loginLoading) return;
 
       if (!this.loginForm.id || !this.loginForm.id.trim()) {
-        this.loginError = '请输入chaty号或手机号';
+        this.loginError = '请输入正太号或手机号';
         return;
       }
       if (!this.loginForm.pw || !this.loginForm.pw.trim()) {
@@ -1340,7 +1340,7 @@ export default {
       this.saveLoginSession();
       this.log('登录成功', '#3FD98B');
 
-      // ★ 立即拉取完整用户信息（昵称/头像/余额 + chaty号）
+      // ★ 立即拉取完整用户信息（昵称/头像/余额 + 正太号）
       this.fetchUserInfo();
       // ★ 登录后同步 chaty 登录账号（用新 cookie 重连）
       this.syncChatyLoginCookie();
@@ -1780,7 +1780,7 @@ export default {
           let d = result.data;
 
           this.userInfo.nick = d.nick || this.userInfo.nick;
-          // 对外展示/续登一律用 chaty号；d.id 是手机号，不写进会话（避免泄露）
+          // 对外展示/续登一律用 正太号；d.id 是手机号，不写进会话（避免泄露）
           if (d.chaty_id) {
             this.userInfo.chaty_id = String(d.chaty_id);
             this.userInfo.id = String(d.chaty_id);

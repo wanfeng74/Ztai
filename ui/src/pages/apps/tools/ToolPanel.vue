@@ -4,6 +4,7 @@
       <!-- 头部状态栏 -->
       <div class="tool-header">
         <text class="tool-title">工具</text>
+        <text class="tool-brand">ZTAI · TOOLBOX</text>
       </div>
 
       <!-- 工具列表 -->
@@ -389,5 +390,113 @@ export default {
   height: 16px;
   left: 6px;
   top: 6px;
+}
+/* ===== Ztai ToolPanel v2 ===== */
+.page-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.tool-panel {
+  width: 100%;
+  height: 100%;
+  padding: 40px 20px 16px 20px;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.tool-header {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.tool-title {
+  color: #E6EEFC;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.tool-brand {
+  color: #2BD4B0;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-left: 10px;
+}
+.tool-list {
+  flex: 1;
+  width: 100%;
+}
+.tool-card {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #14233F;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.10);
+}
+.tool-card:active {
+  background-color: #1B2745;
+  border-color: rgba(157, 242, 218, 0.22);
+}
+.tool-info {
+  flex-direction: column;
+  flex: 1;
+  margin-right: 14px;
+}
+.tool-name {
+  color: #E6EEFC;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.tool-desc {
+  color: #8C9AB4;
+  font-size: 11px;
+  line-height: 16px;
+}
+.tool-arrow {
+  color: #7C9CF5;
+  font-size: 20px;
+  margin-left: 8px;
+}
+.switch-container {
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background-color: #16203A;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.16);
+}
+.switch-on {
+  background-color: #2BD4B0;
+  border-width: 0px;
+}
+.switch-off {
+  background-color: #16203A;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.16);
+}
+.switch-thumb {
+  border-radius: 12px;
+}
+.thumb-on {
+  background-color: #06251F;
+  width: 20px;
+  height: 20px;
+  left: 24px;
+  top: 4px;
+}
+.thumb-off {
+  background-color: #5E6E8C;
+  width: 12px;
+  height: 12px;
+  left: 7px;
+  top: 8px;
 }
 </style>

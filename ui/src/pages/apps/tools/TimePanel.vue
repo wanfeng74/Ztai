@@ -673,4 +673,171 @@ export default {
   opacity: 1;
   transform: translateY(0);
 }
+/* ===== Ztai TimePanel v2 ===== */
+.page-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.vertical-slider {
+  width: 100%;
+  height: 100%;
+}
+.slide-page {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 36px 22px 36px;
+}
+.analog-clock {
+  background-color: #101C33;
+  border-color: rgba(157, 242, 218, 0.16);
+}
+.clock-center-dot {
+  background-color: #2BD4B0;
+}
+.clock-mark {
+  background-color: rgba(157, 242, 218, 0.28);
+}
+.hour-bar {
+  background-color: #E6EEFC;
+}
+.minute-bar {
+  background-color: #9DF2DA;
+}
+.second-bar {
+  background-color: #FF6B61;
+}
+.time-huge {
+  color: #E6EEFC;
+}
+.date-large {
+  color: #8C9AB4;
+}
+.slide-hint-text {
+  color: #33415C;
+}
+.stopwatch-row {
+  width: 100%;
+  align-items: center;
+}
+.stopwatch-left-panel {
+  width: 40%;
+  justify-content: center;
+  align-items: center;
+}
+.stopwatch-main {
+  color: #E6EEFC;
+}
+.stopwatch-fraction {
+  color: #9DF2DA;
+}
+.stopwatch-status {
+  color: #5E6E8C;
+}
+.sw-btn {
+  border-radius: 16px;
+  border-width: 1px;
+}
+.sw-btn-start {
+  background-color: rgba(43, 212, 176, 0.14);
+  border-color: rgba(43, 212, 176, 0.34);
+}
+.sw-btn-stop {
+  background-color: rgba(255, 107, 97, 0.14);
+  border-color: rgba(255, 107, 97, 0.34);
+}
+.sw-btn-glass {
+  background-color: #14233F;
+  border-color: rgba(157, 242, 218, 0.10);
+}
+.sw-btn-txt {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.sw-btn-txt-start {
+  color: #3FD98B;
+}
+.sw-btn-txt-stop {
+  color: #FF6B61;
+}
+.sw-btn-txt-glass {
+  color: #8C9AB4;
+}
+.stopwatch-right-panel {
+  width: 60%;
+  height: 100%;
+  padding-left: 14px;
+  border-left-width: 1px;
+  border-left-color: rgba(157, 242, 218, 0.08);
+}
+.lap-scroller {
+  width: 100%;
+  height: 100%;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.empty-title-small {
+  color: #5E6E8C;
+}
+.lap-item {
+  border-bottom-color: rgba(157, 242, 218, 0.07);
+}
+.lap-no {
+  color: #E6EEFC;
+}
+.lap-delta {
+  color: #5E6E8C;
+}
+.lap-total {
+  color: #9DF2DA;
+}
+.countdown-row {
+  width: 100%;
+  align-items: center;
+}
+.countdown-left-panel {
+  width: 45%;
+  justify-content: center;
+  align-items: center;
+}
+.countdown-right-panel {
+  width: 55%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  border-left-width: 1px;
+  border-left-color: rgba(157, 242, 218, 0.08);
+}
+.countdown-huge {
+  color: #E6EEFC;
+}
+.countdown-edit-hint {
+  color: #5E6E8C;
+}
+.preset-btn {
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  background-color: #14233F;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.10);
+}
+.preset-btn:active {
+  background-color: #1B2745;
+}
+.preset-txt {
+  color: #8C9AB4;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.countdown-status {
+  color: #5E6E8C;
+}
 </style>

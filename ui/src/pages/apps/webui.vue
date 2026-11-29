@@ -1,6 +1,11 @@
 <template>
   <scroller class="page-scroll">
     <div class="page">
+      <!-- Ztai 品牌顶栏（v2） -->
+      <div class="zt-topbar">
+        <text class="zt-brand-inline">Ztai</text>
+        <text class="zt-page-name">WebUI 安装器</text>
+      </div>
       <div class="card">
         <text class="title">WebUI 安装器</text>
         <text class="status">{{ statusText }}</text>
@@ -15,21 +20,22 @@
         </div>
 
         <scroller class="log-box" scrollDirection="vertical">
+          <text v-if="!logs.length" class="log-empty">等待任务日志…</text>
           <text v-for="(line, index) in logs" :key="index" class="log-line">{{ line }}</text>
         </scroller>
 
         <div class="actions">
           <div class="btn btn-primary" @click="startBootstrap(true)" @tap="startBootstrap(true)">
-            <text class="btn-text">{{ busy ? '处理中...' : '重试' }}</text>
+            <text class="btn-text btn-text-dark">{{ busy ? '处理中...' : '重试' }}</text>
           </div>
           <div class="btn btn-reinstall" @click="reinstall" @tap="reinstall">
-            <text class="btn-text">{{ reinstalling ? '重新安装中...' : '重新安装' }}</text>
+            <text class="btn-text btn-text-accent">{{ reinstalling ? '重新安装中...' : '重新安装' }}</text>
           </div>
           <div class="btn btn-secondary" @click="openBrowser" @tap="openBrowser">
-            <text class="btn-text">直接打开</text>
+            <text class="btn-text btn-text-ghost">直接打开</text>
           </div>
           <div class="btn btn-danger" @click="forceCloseBrowser" @tap="forceCloseBrowser">
-            <text class="btn-text">{{ cleaning ? '清理中...' : '关闭并清理' }}</text>
+            <text class="btn-text btn-text-danger">{{ cleaning ? '清理中...' : '关闭并清理' }}</text>
           </div>
         </div>
       </div>
@@ -658,4 +664,45 @@ export default {
   font-size: 15px;
   font-weight: bold;
 }
+
+/* ===== Ztai webui v2 ===== */
+/* --- 品牌顶栏（Ztai v2 统一顶栏） --- */
+.zt-topbar { width: 100%; height: 44px; flex-direction: row; align-items: center; border-bottom-width: 1px; border-bottom-color: rgba(157, 242, 218, 0.10); margin-bottom: 14px; }
+.zt-brand-inline { color: #9DF2DA; font-size: 12px; font-weight: bold; letter-spacing: 2px; margin-right: 10px; }
+.zt-page-name { color: #A9B8D4; font-size: 13px; font-weight: bold; letter-spacing: 2px; }
+/* 页面底：深夜海军蓝 → 深海青 渐变 */
+.page-scroll { background-color: #070B14; background-image: linear-gradient(160deg, #070B14 0%, #0B1C2A 55%, #10343F 100%); }
+.page { background-color: #070B14; background-image: linear-gradient(160deg, #070B14 0%, #0B1C2A 55%, #10343F 100%); justify-content: flex-start; padding-top: 0; padding-right: 16px; padding-bottom: 18px; padding-left: 16px; }
+/* 主卡片 */
+.card { background-color: #121A2E; background-image: linear-gradient(150deg, #121A2E 0%, #16203A 100%); border-width: 1px; border-color: rgba(157, 242, 218, 0.10); border-radius: 18px; padding: 18px; }
+.title { color: #E6EEFC; font-size: 20px; letter-spacing: 2px; }
+.status { color: #A9B8D4; font-size: 15px; margin-top: 8px; line-height: 22px; }
+/* 进度条 */
+.progress-track { height: 10px; background-color: #0E1728; border-width: 1px; border-color: rgba(157, 242, 218, 0.10); border-radius: 5px; margin-top: 14px; }
+.progress-fill { height: 10px; background-color: #2BD4B0; background-image: linear-gradient(90deg, #2BD4B0 0%, #9DF2DA 100%); border-radius: 5px; }
+.progress-text { color: #9DF2DA; font-size: 13px; font-weight: bold; letter-spacing: 1px; margin-top: 6px; }
+/* 环境提示 */
+.warn-box { background-color: rgba(255, 183, 77, 0.10); border-width: 1px; border-color: rgba(255, 183, 77, 0.32); border-radius: 14px; padding: 12px; margin-top: 12px; }
+.warn-title { color: #FFB74D; font-size: 14px; letter-spacing: 1px; }
+.warn-text { color: #D9BC8C; font-size: 13px; line-height: 19px; margin-top: 4px; }
+/* 日志面板（固定高度，避免百分比高度在 scroller 里塌陷） */
+.log-box { height: 200px; background-color: #0E1728; border-width: 1px; border-color: rgba(157, 242, 218, 0.10); border-radius: 14px; padding: 12px; margin-top: 14px; }
+.log-line { color: #8BE3C7; font-size: 12px; line-height: 19px; }
+.log-empty { color: #5E6E8C; font-size: 12px; }
+/* 操作按钮：主=薄荷渐变深色字，次=薄荷描边，危险=红 */
+.actions { margin-top: 16px; flex-direction: row; align-items: center; }
+.btn { height: 38px; border-radius: 19px; border-width: 1px; padding: 0 14px; margin-right: 10px; }
+.btn-primary { background-color: #2BD4B0; background-image: linear-gradient(135deg, #2BD4B0 0%, #9DF2DA 100%); border-color: rgba(157, 242, 218, 0.72); }
+.btn-primary:active { background-color: #24B99A; }
+.btn-reinstall { background-color: rgba(124, 156, 245, 0.16); border-color: rgba(124, 156, 245, 0.36); }
+.btn-reinstall:active { background-color: rgba(124, 156, 245, 0.26); }
+.btn-secondary { background-color: rgba(7, 11, 20, 0.45); border-color: rgba(157, 242, 218, 0.35); }
+.btn-secondary:active { background-color: rgba(43, 212, 176, 0.14); }
+.btn-danger { background-color: rgba(255, 107, 97, 0.14); border-color: rgba(255, 107, 97, 0.42); }
+.btn-danger:active { background-color: rgba(255, 107, 97, 0.22); }
+.btn-text { font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+.btn-text-dark { color: #06251F; }
+.btn-text-accent { color: #C3CEFF; }
+.btn-text-ghost { color: #9DF2DA; }
+.btn-text-danger { color: #FFB0AA; }
 </style>

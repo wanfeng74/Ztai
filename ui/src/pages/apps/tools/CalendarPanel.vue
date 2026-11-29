@@ -5,6 +5,7 @@
         <div class="calendar-header">
           <div>
             <text class="calendar-title">{{ monthTitle }}</text>
+            <text class="calendar-brand">ZTAI · CALENDAR</text>
           </div>
           <div class="calendar-switch">
             <text class="calendar-switch-btn" @click="prevMonth">‹</text>
@@ -412,5 +413,138 @@ export default {
 .anim-active {
   opacity: 1;
   transform: translateY(0);
+}
+/* ===== Ztai CalendarPanel v2 ===== */
+.page-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.page-scroller {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+.page-content {
+  padding: 38px 16px 20px 16px;
+  width: 100%;
+}
+.page-content-calendar {
+  padding: 38px 16px 20px 16px;
+}
+.calendar-header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.calendar-title {
+  color: #E6EEFC;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.calendar-brand {
+  color: #2BD4B0;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+.calendar-switch {
+  flex-direction: row;
+  align-items: center;
+}
+.calendar-switch-btn {
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  color: #9DF2DA;
+  font-size: 15px;
+  border-radius: 14px;
+  background-color: #14233F;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.14);
+  margin-left: 6px;
+}
+.calendar-switch-btn:active {
+  opacity: 0.75;
+  background-color: #1B2745;
+}
+.calendar-week-row {
+  flex-direction: row;
+  margin-bottom: 6px;
+}
+.calendar-week-cell {
+  width: 14.285%;
+  text-align: center;
+  color: #5E6E8C;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.calendar-row {
+  flex-direction: row;
+}
+.calendar-cell {
+  width: 14.285%;
+  height: 54px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  margin-bottom: 3px;
+}
+.calendar-cell:active {
+  opacity: 0.75;
+}
+.calendar-cell-muted {
+  opacity: 0.28;
+}
+.calendar-cell-today {
+  border-width: 1px;
+  border-color: rgba(43, 212, 176, 0.62);
+}
+.calendar-cell-selected {
+  background-color: rgba(43, 212, 176, 0.16);
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.34);
+}
+.calendar-day {
+  color: #E6EEFC;
+  font-size: 16px;
+  font-weight: 500;
+}
+.calendar-day-muted {
+  color: #5E6E8C;
+}
+.calendar-day-holiday {
+  color: #FF6B61;
+}
+.calendar-holiday-label {
+  color: #FFB74D;
+  font-size: 9px;
+  margin-top: 1px;
+}
+.calendar-detail-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background-color: #14233F;
+  border-radius: 14px;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.10);
+  flex-direction: row;
+  align-items: center;
+}
+.calendar-detail-date {
+  color: #8C9AB4;
+  font-size: 12px;
+  flex: 1;
+}
+.calendar-detail-holiday {
+  color: #FFB74D;
+  font-size: 12px;
+  font-weight: bold;
 }
 </style>

@@ -518,4 +518,141 @@ export default {
   color: #8E9099;
   font-size: 16px;
 }
+/* ===== Ztai DevicePanel v2 ===== */
+.page-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.dev-panel {
+  width: 100%;
+  height: 100%;
+  padding: 40px 20px 16px 20px;
+  flex-direction: column;
+  background-color: #0A1222;
+}
+.dev-header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.dev-title {
+  color: #E6EEFC;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.btn-icon {
+  background-color: #14233F;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.14);
+}
+.btn-text {
+  color: #9DF2DA;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.section-title {
+  color: #7C9CF5;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+.dev-list {
+  flex: 1;
+  width: 100%;
+}
+.info-card {
+  background-color: #14233F;
+  border-radius: 16px;
+  margin-bottom: 8px;
+  border-width: 1px;
+  border-color: rgba(157, 242, 218, 0.10);
+}
+.info-row {
+  flex-direction: row;
+  align-items: center;
+  padding: 12px 16px;
+}
+.info-row:active {
+  background-color: #1B2745;
+}
+.info-body {
+  flex-direction: column;
+  flex: 1;
+}
+.row-title {
+  color: #E6EEFC;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+.row-desc {
+  color: #5E6E8C;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.row-status {
+  font-size: 11px;
+  color: #8C9AB4;
+  max-width: 420px;
+  letter-spacing: 1px;
+}
+.row-divider {
+  height: 1px;
+  background-color: rgba(157, 242, 218, 0.07);
+}
+.res-card {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.res-group {
+  padding: 10px 16px;
+}
+.res-head {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.res-head-title {
+  color: #E6EEFC;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.res-track {
+  width: 100%;
+  height: 7px;
+  background-color: #0E1B30;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.res-bar {
+  height: 7px;
+  border-radius: 7px;
+}
+.res-sub {
+  margin-top: 6px;
+}
+.empty-state {
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+.empty-text {
+  color: #5E6E8C;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
 </style>

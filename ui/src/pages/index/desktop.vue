@@ -34,7 +34,7 @@
             </div>
             <div class="h-app-item" @click="openApp('chaty')">
               <image class="app-icon" :src="require('./src/res/desktop/chaty1.png')" />
-              <div class="app-label-chip"><text class="app-label">Chaty</text></div>
+              <div class="app-label-chip"><text class="app-label">正太聊天</text></div>
             </div>
             <div class="h-app-item" @click="openApp('bilibili')">
               <image class="app-icon" :src="require('./src/res/desktop/bili5.png')" />

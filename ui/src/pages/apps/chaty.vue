@@ -39,7 +39,7 @@
         <div class="zt-brandbar">
           <text class="zt-brand">Ztai</text>
           <div class="zt-brand-sp"></div>
-          <text class="zt-brand-page">Chaty</text>
+          <text class="zt-brand-page">正太聊天</text>
         </div>
         <!-- 顶部搜索栏 -->
         <div class="search-topbar">
@@ -239,7 +239,7 @@
       </div>
 
       <div v-else class="chat-empty">
-        <text class="empty-logo">Chaty</text>
+        <text class="empty-logo">正太聊天</text>
         <text class="empty-title">正太云通讯</text>
         <text class="empty-desc">{{ wsConnected ? '欢迎使用词典笔专用通讯软件' : '正在连接正太服务器...' }}</text>
         <div class="empty-action" @click="showSettings = true">
@@ -582,7 +582,7 @@
             <div class="modal-field">
               <text class="field-label">弹出消息提示</text>
               <div class="field-input bg-toggle-row" @click="togglePopupNotice">
-                <text class="field-input-txt">{{ popupNoticeEnabled ? '已开启 (非 Chaty 页面弹窗提醒)' : '已关闭 (仅保留普通消息记录)' }}</text>
+                <text class="field-input-txt">{{ popupNoticeEnabled ? '已开启 (非 正太聊天页面弹窗提醒)' : '已关闭 (仅保留普通消息记录)' }}</text>
                 <div class="bg-toggle" :style="{ backgroundColor: popupNoticeEnabled ? '#3FD98B' : '#39393d' }">
                   <div class="bg-toggle-thumb" :style="{ transform: popupNoticeEnabled ? 'translateX(14px)' : 'translateX(0px)' }"></div>
                 </div>
@@ -1744,7 +1744,7 @@ export default {
             self.selfNick = rawMac.length >= 4 ? rawMac.slice(-4) : (rawMac || 'User');
           }
           self.saveSettings();
-          // Chaty 页面只负责补齐配置并唤醒后台常驻连接，不再持有前台直连状态机。
+          // 正太聊天页面只负责补齐配置并唤醒后台常驻连接，不再持有前台直连状态机。
           self.connectWS(force);
         };
 
@@ -1786,7 +1786,7 @@ export default {
               self.selfNick = rawMac.length >= 4 ? rawMac.slice(-4) : (rawMac || 'User');
             }
             self.saveSettings();
-            // Chaty 页面只负责补齐配置并唤醒后台常驻连接，不再持有前台直连状态机。
+            // 正太聊天页面只负责补齐配置并唤醒后台常驻连接，不再持有前台直连状态机。
             self.connectWS(force);
           };
           if (macVal && typeof macVal.then === 'function') {
