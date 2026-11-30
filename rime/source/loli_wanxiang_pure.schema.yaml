@@ -1,0 +1,60 @@
+# Rime schema
+# encoding: utf-8
+schema:
+  schema_id: loli_wanxiang_pure
+  name: 万象拼音 Pure（LoliAPP）
+  version: "17.2.5-loli.1"
+  author:
+    - amzxyz
+    - LoliAPP contributors
+  description: |
+    基于万象拼音 Pure 的嵌入式方案；移除 Lua 与大语言模型依赖。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [中文, 英文]
+
+engine:
+  processors:
+    - speller
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - abc_segmentor
+    - fallback_segmentor
+  translators:
+    - script_translator
+  filters:
+    - uniquifier
+
+translator:
+  dictionary: wanxiang_pure
+  prism: loli_wanxiang_pure
+  user_dict: loli_wanxiang_pure
+  enable_completion: true
+  enable_user_dict: true
+  enable_sentence: true
+  core_word_length: 4
+  max_word_length: 7
+  contextual_suggestions: false
+  max_homophones: 8
+  initial_quality: 3
+  spelling_hints: 0
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  initials: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  algebra:
+    __patch:
+      - wanxiang_algebra:/base/全拼
+
+editor:
+  bindings:
+    space: confirm
+    Return: commit_raw_input
+    BackSpace: revert
+    Delete: delete
+    Escape: cancel

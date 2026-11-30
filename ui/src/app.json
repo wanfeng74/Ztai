@@ -1,0 +1,37 @@
+{
+  "pages": {
+    "index": "pages/index/index.vue",
+    "desktop": "pages/index/desktop.vue",
+    "tools_video": "pages/tools/video.vue",
+    "tools_fmpeg": "pages/tools/fmpeg.vue",
+    "tools_camera": "pages/tools/camera.vue",
+    "tools_keyboard": "pages/tools/keyboard.vue",
+    "tools_settings": "pages/tools/settings.vue",
+    "tools_reader": "pages/tools/reader.vue",
+    "tools_gallery": "pages/tools/gallery.vue",
+    "tools_amrinstall": "pages/tools/amrinstall.vue",
+    "apps_webui": "pages/apps/webui.vue",
+    "apps_assis": "pages/apps/assis.vue",
+    "apps_chaty": "pages/apps/chaty.vue",
+    "apps_chats": "pages/apps/chats.vue",
+    "apps_qqbot": "pages/apps/qqbot.vue",
+    "apps_bilis": "pages/apps/bilis.vue",
+    "apps_rccws": "pages/apps/rccws.vue",
+    "apps_tools": "pages/apps/tools/index.vue",
+    "apps_onion": "pages/apps/onion.vue",
+    "apps_widthtest": "pages/apps/widthtest.vue",
+    "apps_foods": "pages/apps/foods.vue",
+    "apps_timetable": "pages/apps/timetable.vue",
+    "safemod": "pages/index/safemod.vue"
+  },
+  "options": {
+    "style": {
+      "lessPaths": [
+        "styles"
+      ]
+    }
+  },
+  "window": {
+    "screenOrientation": "landscape"
+  }
+}
